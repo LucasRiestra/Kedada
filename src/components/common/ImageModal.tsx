@@ -13,8 +13,18 @@ interface ImageModalProps {
 }
 
 export const ImageModal = ({ isOpen, onClose, imageUrl, imageAlt, title, eventData }: ImageModalProps) => {
+  const createEventSlug = (title: string) => {
+    return title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, '')
+      .replace(/\s+/g, '-')
+      .substring(0, 50);
+  };
+
   const shareToWhatsApp = () => {
-    const message = `🎉 ¡Mira este evento en Kedada Almería! 🎉\n\n${title}${eventData?.startDate ? `\n📅 ${eventData.startDate}` : ''}${eventData?.location ? `\n📍 ${eventData.location}` : ''}`;
+    const eventSlug = createEventSlug(title);
+    const eventUrl = `https://kedada.vercel.app/?evento=${eventSlug}`;
+    const message = `🎉 ¡Mira este evento en Kedada Almería! 🎉\n\n${title}${eventData?.startDate ? `\n📅 ${eventData.startDate}` : ''}${eventData?.location ? `\n📍 ${eventData.location}` : ''}\n\n🔗 Ver más: ${eventUrl}`;
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
   };

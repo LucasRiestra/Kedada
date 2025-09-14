@@ -1,8 +1,40 @@
 import { useAllEvents } from './hooks/useEvents';
 import { EventCard } from './components/events/EventCard';
+import { useState, useEffect } from 'react';
+import { ImageModal } from './components/common/ImageModal';
 
 function App() {
   const { data: eventsData, isLoading, error } = useAllEvents();
+  const [sharedEventModal, setSharedEventModal] = useState<{
+    event: any;
+    isOpen: boolean;
+  } | null>(null);
+
+  const createEventSlug = (title: string) => {
+    return title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, '')
+      .replace(/\s+/g, '-')
+      .substring(0, 50);
+  };
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const eventSlug = urlParams.get('evento');
+
+    if (eventSlug && eventsData?.data) {
+      const event = eventsData.data.find(event => {
+        if (!event.title) return false;
+        return createEventSlug(event.title) === eventSlug;
+      });
+
+      if (event && event.imageUrl &&
+          !event.imageUrl.toLowerCase().endsWith('.png') &&
+          !event.imageUrl.includes('blank.png')) {
+        setSharedEventModal({ event, isOpen: true });
+      }
+    }
+  }, [eventsData]);
 
   const sortedEvents = eventsData?.data ?
     [...eventsData.data].sort((a, b) => {
@@ -68,6 +100,25 @@ function App() {
           </div>
         )}
       </main>
+
+      {/* Shared Event Modal */}
+      {sharedEventModal && (
+        <ImageModal
+          isOpen={sharedEventModal.isOpen}
+          onClose={() => {
+            setSharedEventModal(null);
+            // Limpiar URL sin recargar la página
+            window.history.replaceState({}, '', window.location.pathname);
+          }}
+          imageUrl={sharedEventModal.event.imageUrl!}
+          imageAlt={sharedEventModal.event.imageAlt || sharedEventModal.event.title || 'Evento'}
+          title={sharedEventModal.event.title || 'Evento'}
+          eventData={{
+            startDate: sharedEventModal.event.startDate || undefined,
+            location: sharedEventModal.event.location || undefined
+          }}
+        />
+      )}
     </div>
   )
 }
