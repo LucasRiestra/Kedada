@@ -121,6 +121,12 @@ function App() {
           </div>
         )}
 
+        {eventsData?.success && filteredAndSortedEvents.length === 0 && eventsData.data && eventsData.data.length > 0 && (
+          <div className="text-center text-gray-400 py-12">
+            <p className="text-xl">No hay eventos de tipo "{selectedFilter}"</p>
+          </div>
+        )}
+
         {eventsData?.success && eventsData.data?.length === 0 && (
           <div className="text-center text-gray-400 py-12">
             <p className="text-xl">No hay eventos disponibles</p>
