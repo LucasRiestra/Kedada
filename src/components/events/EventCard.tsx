@@ -102,8 +102,8 @@ export const EventCard = ({ event }: EventCardProps) => {
           imageAlt={event.imageAlt || event.title || 'Evento'}
           title={event.title || 'Evento'}
           eventData={{
-            startDate: event.startDate,
-            location: event.location
+            startDate: event.startDate || undefined,
+            location: event.location || undefined
           }}
         />
       )}
