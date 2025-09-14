@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const EventTypeSchema = z.enum(['Fiestas', 'Festivales']);
+export const EventTypeSchema = z.enum(['Fiestas', 'Festivales', 'Espectáculos', 'Exposiciones']);
 
 export const EventSchema = z.object({
   title: z.string().nullable().optional(),
@@ -11,7 +11,7 @@ export const EventSchema = z.object({
   location: z.string().nullable().optional(),
   period: z.string().nullable().optional(),
   category: z.string().nullable().optional(),
-  type: EventTypeSchema,
+  type: EventTypeSchema.nullable().optional(),
 });
 
 export const ApiResponseSchema = z.object({
@@ -19,6 +19,8 @@ export const ApiResponseSchema = z.object({
   data: z.array(EventSchema),
   message: z.string().optional(),
   error: z.string().optional(),
+  cached: z.boolean().optional(),
+  lastUpdate: z.string().optional(),
 });
 
 export type EventType = z.infer<typeof EventTypeSchema>;

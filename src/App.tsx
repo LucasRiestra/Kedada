@@ -9,6 +9,7 @@ function App() {
     event: any;
     isOpen: boolean;
   } | null>(null);
+  const [selectedFilter, setSelectedFilter] = useState<string>('Todos');
 
   const createEventSlug = (title: string) => {
     return title
@@ -36,19 +37,26 @@ function App() {
     }
   }, [eventsData]);
 
-  const sortedEvents = eventsData?.data ?
-    [...eventsData.data].sort((a, b) => {
-      const hasValidImageA = a.imageUrl &&
-        !a.imageUrl.toLowerCase().endsWith('.png') &&
-        !a.imageUrl.includes('blank.png');
-      const hasValidImageB = b.imageUrl &&
-        !b.imageUrl.toLowerCase().endsWith('.png') &&
-        !b.imageUrl.includes('blank.png');
+  const filteredAndSortedEvents = eventsData?.data ?
+    [...eventsData.data]
+      .filter(event => {
+        if (selectedFilter === 'Todos') return true;
+        return event.type === selectedFilter;
+      })
+      .sort((a, b) => {
+        const hasValidImageA = a.imageUrl &&
+          !a.imageUrl.toLowerCase().endsWith('.png') &&
+          !a.imageUrl.includes('blank.png');
+        const hasValidImageB = b.imageUrl &&
+          !b.imageUrl.toLowerCase().endsWith('.png') &&
+          !b.imageUrl.includes('blank.png');
 
-      if (hasValidImageA && !hasValidImageB) return -1;
-      if (!hasValidImageA && hasValidImageB) return 1;
-      return 0;
-    }) : [];
+        if (hasValidImageA && !hasValidImageB) return -1;
+        if (!hasValidImageA && hasValidImageB) return 1;
+        return 0;
+      }) : [];
+
+  const filterOptions = ['Todos', 'Fiestas', 'Festivales', 'Espectáculos', 'Exposiciones'];
 
   return (
     <div className="min-h-screen bg-gray-900">
@@ -70,6 +78,25 @@ function App() {
         </p>
       </header>
 
+      {/* Filter Buttons */}
+      <div className="container mx-auto px-4 pb-8">
+        <div className="flex flex-wrap justify-center gap-3">
+          {filterOptions.map((filter) => (
+            <button
+              key={filter}
+              onClick={() => setSelectedFilter(filter)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                selectedFilter === filter
+                  ? 'bg-purple-600 text-white border-2 border-purple-400'
+                  : 'bg-transparent text-gray-300 border-2 border-purple-600 hover:border-purple-400 hover:text-white'
+              }`}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Events Section */}
       <main className="container mx-auto px-4 pb-12">
         {isLoading && (
@@ -86,9 +113,9 @@ function App() {
           </div>
         )}
 
-        {eventsData?.success && sortedEvents.length > 0 && (
+        {eventsData?.success && filteredAndSortedEvents.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {sortedEvents.map((event, index) => (
+            {filteredAndSortedEvents.map((event, index) => (
               <EventCard key={index} event={event} />
             ))}
           </div>
