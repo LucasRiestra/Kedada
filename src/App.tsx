@@ -22,6 +22,11 @@ function App() {
     <div className="min-h-screen bg-gray-900">
       {/* Header */}
       <header className="py-12 text-center">
+        <img
+          src="/Logokedada.png"
+          alt="Kedada Logo"
+          className="mx-auto mb-6 w-48 h-48 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain"
+        />
         <h1 className="text-6xl font-bold text-white mb-4"
             style={{
               textShadow: '0 0 20px #8b5cf6, 0 0 40px #8b5cf6, 0 0 60px #8b5cf6'
