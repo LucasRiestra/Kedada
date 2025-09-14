@@ -21,7 +21,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-900">
       {/* Header */}
-      <header className="py-12 text-center">
+      <header className="py-2 text-center">
         <img
           src="/Logokedada.png"
           alt="Kedada Logo"

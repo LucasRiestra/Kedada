@@ -6,9 +6,18 @@ interface ImageModalProps {
   imageUrl: string;
   imageAlt: string;
   title: string;
+  eventData?: {
+    startDate?: string;
+    location?: string;
+  };
 }
 
-export const ImageModal = ({ isOpen, onClose, imageUrl, imageAlt, title }: ImageModalProps) => {
+export const ImageModal = ({ isOpen, onClose, imageUrl, imageAlt, title, eventData }: ImageModalProps) => {
+  const shareToWhatsApp = () => {
+    const message = `🎉 ¡Mira este evento en Kedada Almería! 🎉\n\n${title}${eventData?.startDate ? `\n📅 ${eventData.startDate}` : ''}${eventData?.location ? `\n📍 ${eventData.location}` : ''}`;
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+  };
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -51,14 +60,24 @@ export const ImageModal = ({ isOpen, onClose, imageUrl, imageAlt, title }: Image
           style={{ maxHeight: 'calc(100vh - 160px)' }}
         />
 
-        {/* Close button - now below image */}
-        <button
-          onClick={onClose}
-          className="text-white hover:text-gray-300 text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-full px-6 py-2 flex items-center justify-center transition-colors"
-          aria-label="Cerrar imagen"
-        >
-          × Cerrar
-        </button>
+        {/* Action buttons */}
+        <div className="flex gap-4">
+          <button
+            onClick={shareToWhatsApp}
+            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full transition-colors duration-200"
+            title="Compartir en WhatsApp"
+          >
+            Compartir
+          </button>
+
+          <button
+            onClick={onClose}
+            className="text-white hover:text-gray-300 text-xl font-bold bg-gray-700 hover:bg-gray-600 rounded-full px-6 py-2 flex items-center justify-center transition-colors"
+            aria-label="Cerrar imagen"
+          >
+            × Cerrar
+          </button>
+        </div>
       </div>
     </div>
   );

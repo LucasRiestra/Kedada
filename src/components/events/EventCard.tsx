@@ -14,6 +14,7 @@ export const EventCard = ({ event }: EventCardProps) => {
     !event.imageUrl.toLowerCase().endsWith('.png') &&
     !event.imageUrl.includes('blank.png');
 
+
   return (
     <div className="bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
       {shouldShowImage && (
@@ -100,6 +101,10 @@ export const EventCard = ({ event }: EventCardProps) => {
           imageUrl={event.imageUrl!}
           imageAlt={event.imageAlt || event.title || 'Evento'}
           title={event.title || 'Evento'}
+          eventData={{
+            startDate: event.startDate,
+            location: event.location
+          }}
         />
       )}
     </div>
