@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Event } from '../../schemas/event.schema';
 import { ImageModal } from '../common/ImageModal';
+import { openInGoogleMaps } from '../../utils/maps.utils';
 
 interface EventCardProps {
   event: Event;
@@ -57,7 +58,13 @@ export const EventCard = ({ event }: EventCardProps) => {
           {event.location && (
             <div className="flex items-center gap-2">
               <span className="text-purple-400">📍</span>
-              <span className="text-sm">{event.location}</span>
+              <button
+                onClick={() => openInGoogleMaps(event.location!)}
+                className="text-sm text-left hover:text-blue-400 hover:underline transition-colors cursor-pointer"
+                title="Ver en Google Maps"
+              >
+                {event.location}
+              </button>
             </div>
           )}
 
