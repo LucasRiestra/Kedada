@@ -21,7 +21,7 @@ export const EventCard = ({ event }: EventCardProps) => {
           onClick={() => setIsModalOpen(true)}
         >
           <img
-            src={event.imageUrl}
+            src={event.imageUrl || ''}
             alt={event.imageAlt || event.title || 'Evento'}
             className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
             onError={(e) => {
